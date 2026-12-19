@@ -1,0 +1,28 @@
+# All settings in one place. Changing a business decision = editing this file, not the code.
+
+warehouse_path: warehouse.duckdb        # overridden by the WAREHOUSE_PATH environment variable
+input_dir: data/input                   # the my_bank_DDMMYYYYHHMMSS.csv files go here
+log_dir: logs
+
+resolution:
+  # Which matched rule wins when a customer matches several (decision A1).
+  #   highest_priority : the rule with the highest priority number wins (our choice)
+  #   lowest_priority  : the rule with the lowest priority number wins
+  policy: highest_priority
+  # No-worse-off floor: a preferential tariff is applied to a savings account only if its
+  # rate is higher than the product's own default rate on that day (decision A9).
+  no_worse_off_floor: true
+
+balance:
+  # The files have no balances. The cost report uses this assumed balance per savings account
+  # and labels the report "assumed" (decision A10). If a file with the columns
+  # acc_id,balance_date,closing_balance is provided, put its path here and it is used instead.
+  assumed_daily_balance: 10000
+  balance_file: null
+
+reports:
+  window_days: 30
+
+orchestration:
+  max_retries: 2            # a failed step is retried this many times before the batch stops
+  retry_wait_seconds: 1

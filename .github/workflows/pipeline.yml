@@ -1,0 +1,49 @@
+# GitHub Actions: on every push and pull request, run the tests and the full
+# Day 0 -> Day 1 -> replay -> Day 2 pipeline, then save the logs and warehouse as a download.
+# You can also start it by hand: Actions tab -> "pipeline" -> Run workflow.
+name: pipeline
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Check the input files
+        run: python -m scripts.validate_inputs
+
+      - name: Tests
+        run: pytest -v
+
+      - name: Run the pipeline (Day 0, Day 1, replay Day 1, Day 2)
+        run: |
+          python -m src.orchestration.run_batch --day 0 --reset
+          python -m src.orchestration.run_batch --day 1
+          python -m src.orchestration.run_batch --day 1
+          python -m src.orchestration.run_batch --day 2
+
+      - name: Summary
+        run: python -m scripts.summary >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save logs and warehouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-output
+          path: |
+            logs/
+            warehouse.duckdb
+          if-no-files-found: ignore

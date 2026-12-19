@@ -1,0 +1,19 @@
+# warehouse and run output
+*.duckdb
+*.duckdb.wal
+logs/*
+!logs/.gitkeep
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
