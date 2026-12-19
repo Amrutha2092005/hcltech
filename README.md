@@ -4,7 +4,7 @@ A replay-safe banking pricing pipeline (bronze → silver → gold on DuckDB). F
 date it tells the bank which tariff they got, which rule won, which rules lost and why, and what that
 preferential rate cost the bank.
 
-Repository: https://github.com/Kill-Joy-1/hcltech
+Repository: https://github.com/Amrutha2092005/hcltech
 
 ## Quick start
 
